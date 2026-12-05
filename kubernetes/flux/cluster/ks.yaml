@@ -209,11 +209,6 @@ spec:
                 - {op: replace, path: /spec/values/controllers/im/containers/chamber-bridge/env/CHAMBER_MODE, value: "deliver"}
                 # k8scc#70 tasks 1.2/4.3 (ferry133 2026-11-25, asked by k8scc-bf [97703c]): keep a session without anyone at the ttyd. This throwaway cluster only. — fleet-ops-02 [e3795b]
                 - {op: add, path: /spec/values/controllers/im/containers/app/env/SESSION_KEEP, value: "1"}
-                # STAGE-6bf26ff TEMPORARY: image 6bf26ff (k8scc#162/#163, chamber-sign link on a blocked question to a person) on this throwaway cluster before jg-base#291, asked by jg-base-d4 [a9cc43]; remove when #291 has merged AND this cluster has fetched it — fleet-ops-02 [e3795b]
-                - {op: replace, path: /spec/values/controllers/im/containers/app/image/tag, value: "6bf26ff@sha256:d2fa6bbb7eb4ce5e52bf4e691a5463190dc2b32c8bed4dee9e38d222bfc969cb"}  # STAGE-6bf26ff
-                - {op: replace, path: /spec/values/controllers/im/containers/chamber-bridge/image/tag, value: "6bf26ff@sha256:d2fa6bbb7eb4ce5e52bf4e691a5463190dc2b32c8bed4dee9e38d222bfc969cb"}  # STAGE-6bf26ff
-                - {op: replace, path: /spec/values/controllers/im/containers/talos-mcp/image/tag, value: "6bf26ff@sha256:d2fa6bbb7eb4ce5e52bf4e691a5463190dc2b32c8bed4dee9e38d222bfc969cb"}  # STAGE-6bf26ff
-                - {op: replace, path: /spec/values/controllers/im/initContainers/oauth2-emails/image/tag, value: "6bf26ff@sha256:d2fa6bbb7eb4ce5e52bf4e691a5463190dc2b32c8bed4dee9e38d222bfc969cb"}  # STAGE-6bf26ff
             # TEST ONLY, this throwaway cluster: ferry133's public signing key (2026-11-20, his choice: override here,
             # not in jg-base). A public key is not a secret. The original list lives elsewhere.
             - target:
