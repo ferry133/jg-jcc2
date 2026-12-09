@@ -352,8 +352,11 @@ spec:
   interval: 1h
   # Quoted for the reason the jg-base GitRepository gives.
   url: "ssh://git@github.com/ferry133/jg-extras.git"
+  # STAGE PATCH, HAND-WRITTEN (task configure restores branch main): first GitOps run of
+  # jg-extras#35 (feat/34-rakazo) on this throwaway cluster, pinned so readings name one commit.
+  # Revert to branch "main" at teardown. — fleet-ops-02 [e3795b] 2026-12-09
   ref:
-    branch: "main"
+    commit: "6b33614f77688e0d28f8c5bc0848d63bda55d19d"
   # Rendered by components/sops/jg-extras-deploy-key.sops.yaml.j2 from this
   # directory's jg-extras.deploy.key; keys identity / known_hosts, the same
   # shape as the root sync's github-deploy-key.
@@ -420,6 +423,54 @@ spec:
   deletionPolicy: WaitForTermination
   interval: 1h
   path: ./kubernetes/apps/extras/default/postgres
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: jg-extras
+    namespace: flux-system
+  postBuild:
+    substituteFrom:
+      - name: cluster-secrets
+        kind: Secret
+  dependsOn:
+    - name: cluster-apps-base
+---
+# ── extras/rakazo/rakazo ─────────────────────────────────────────────────────────
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: extras-rakazo
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+  deletionPolicy: WaitForTermination
+  interval: 1h
+  path: ./kubernetes/apps/extras/rakazo/rakazo
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: jg-extras
+    namespace: flux-system
+  postBuild:
+    substituteFrom:
+      - name: cluster-secrets
+        kind: Secret
+  dependsOn:
+    - name: cluster-apps-base
+---
+# ── extras/hindsight/hindsight ─────────────────────────────────────────────────────────
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: extras-hindsight
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+  deletionPolicy: WaitForTermination
+  interval: 1h
+  path: ./kubernetes/apps/extras/hindsight/hindsight
   prune: true
   sourceRef:
     kind: GitRepository
